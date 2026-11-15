@@ -15,16 +15,6 @@ void setup() {
 void loop() {
   IBus.loop();    // must be called often to parse incoming iBUS data
 
-  static uint32_t lastPrint = 0;
-  if (millis() - lastPrint >= 100) {
-    lastPrint = millis();
-    for (int ch = 0; ch <= 5; ch++) {
-      Serial.print(IBus.readChannel(ch));
-      if (ch < 5) Serial.print('\t');
-    }
-    Serial.println();
-  }
-
 #if ROBOT_MODE == MODE_AUTO
   autoLoop();
 #elif ROBOT_MODE == MODE_DRIVE

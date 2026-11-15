@@ -39,6 +39,17 @@ struct ServoConfig {
       if (inverted) deg = 180-deg;
       servo.startEaseTo(deg);
     }
+
+    // Same clamp/invert as startEaseTo(), but writes the position
+    // immediately with no easing ramp - for direct/manual control where
+    // any smoothing delay would read as lag rather than motion.
+    void writeNow(int deg)
+    {
+      if (deg <= min) deg = min;
+      if (deg >= max) deg = max;
+      if (inverted) deg = 180-deg;
+      servo.write(deg);
+    }
 };
 
 struct Leg {
@@ -61,6 +72,13 @@ struct Leg {
   {
     hip.startEaseTo(hip_ang);
     foot.startEaseTo(foot_ang);
+  }
+
+  // Instant position, no easing ramp - see ServoConfig::writeNow().
+  void writeNow(int hip_ang, int foot_ang)
+  {
+    hip.writeNow(hip_ang);
+    foot.writeNow(foot_ang);
   }
 
   void setSpeed(int deg_per_sec)

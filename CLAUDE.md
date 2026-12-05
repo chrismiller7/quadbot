@@ -26,7 +26,7 @@ Serial monitor (115200 baud, matches `monitor_speed` in platformio.ini):
 pio run -t monitor
 ```
 
-There is no automated test suite — `test/` only contains PlatformIO's placeholder README.
+There is no automated test suite.
 
 ## Architecture
 
